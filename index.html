@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Issue Reporting Portal</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #1f2937;
+      background: #f1f5f9;
+      line-height: 1.5;
+    }
+
+    header {
+      padding: 32px 16px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      color: #0f766e;
+      font-size: 2.2rem;
+    }
+
+    header p {
+      margin: 0;
+    }
+
+    main {
+      width: min(100% - 32px, 900px);
+      margin: 0 auto 40px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      padding: 24px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #172554;
+    }
+
+    .issue-content {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    ul {
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .issue-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .links a {
+      display: inline-block;
+      margin: 12px 16px 0 0;
+      color: #0f766e;
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+    }
+
+    label {
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+      width: 100%;
+      padding: 11px;
+      font: inherit;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    input[type="file"] {
+      background: white;
+    }
+
+    button {
+      border: 0;
+      color: white;
+      background: #0f766e;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #115e59;
+    }
+
+    .note {
+      color: #475569;
+      font-size: 0.9rem;
+    }
+
+    .preview {
+      max-width: 260px;
+      max-height: 180px;
+      border-radius: 8px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .tracking-form {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+
+    .tracking-form button {
+      width: auto;
+    }
+
+    #track-result {
+      min-height: 24px;
+      font-weight: bold;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      text-align: left;
+    }
+
+    th {
+      color: white;
+      background: #0f766e;
+    }
+
+    footer {
+      padding: 18px;
+      text-align: center;
+      color: #475569;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 650px) {
+      header h1 {
+        font-size: 1.7rem;
+      }
+
+      .issue-content {
+        grid-template-columns: 1fr;
+      }
+
+      .tracking-form {
+        grid-template-columns: 1fr;
+      }
+
+      .tracking-form button {
+        width: 100%;
+      }
+
+      .card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Civic Issue Reporting Portal</h1>
+    <p>Report potholes, garbage, water leaks, and broken streetlights.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Common Civic Issues</h2>
+      <p>Residents can report problems such as:</p>
+
+      <div class="issue-content">
+        <div>
+          <ul>
+            <li>Potholes and damaged roads</li>
+            <li>Garbage that needs collection</li>
+            <li>Water leaks</li>
+            <li>Broken streetlights</li>
+          </ul>
+
+          <p class="links">
+            <a href="#report-form">Go to the complaint form</a>
+            <a href="https://www.india.gov.in/" target="_blank" rel="noopener noreferrer">
+              Government information
+            </a>
+          </p>
+        </div>
+
+        <img
+          src="road.png"
+          alt="A pothole in a road"
+          class="issue-image"
+        >
+      </div>
+    </section>
+
+    <section class="card" id="report-form">
+      <h2>Report an Issue</h2>
+
+      <form id="complaint-form">
+        <label for="name">Your name</label>
+        <input id="name" type="text" required>
+
+        <label for="category">Issue category</label>
+        <select id="category" required>
+          <option value="">Choose a category</option>
+          <option value="Pothole">Pothole</option>
+          <option value="Garbage">Garbage</option>
+          <option value="Water leakage">Water leakage</option>
+          <option value="Streetlight">Streetlight</option>
+        </select>
+
+        <label for="location">Issue location</label>
+        <input id="location" type="text" placeholder="Street or area" required>
+
+        <label for="description">Describe the issue</label>
+        <textarea id="description" rows="4" required></textarea>
+
+        <label for="photo">Choose a complaint photo</label>
+        <input id="photo" type="file" accept="image/*">
+
+        <img
+          id="photo-preview"
+          class="preview"
+          alt="Preview of the selected complaint photo"
+          hidden
+        >
+
+        <button type="submit">Submit Report</button>
+      </form>
+
+      <p class="note">
+        This is a class demonstration. Reports are saved only in this browser and are not sent to a municipal office.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Track Complaints</h2>
+
+      <form id="tracking-form" class="tracking-form">
+        <div>
+          <label for="tracking-id">Enter a complaint ID</label>
+          <input id="tracking-id" type="text" placeholder="Example: CIV-1001" required>
+        </div>
+        <button type="submit">Check Status</button>
+      </form>
+
+      <p id="track-result" aria-live="polite"></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Complaint ID</th>
+              <th>Issue</th>
+              <th>Location</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="complaint-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Civic Issue Reporting Portal — Student Project
+  </footer>
+
+  <script>
+    const storageKey = "civicPortalComplaints";
+
+    const sampleComplaints = [
+      {
+        id: "CIV-1001",
+        issue: "Pothole",
+        location: "Main Street",
+        status: "In Progress"
+      },
+      {
+        id: "CIV-1002",
+        issue: "Streetlight",
+        location: "Park Road",
+        status: "Submitted"
+      },
+      {
+        id: "CIV-1003",
+        issue: "Garbage",
+        location: "Market Area",
+        status: "Resolved"
+      }
+    ];
+
+    let savedComplaints = [];
+
+    try {
+      const storedComplaints = JSON.parse(localStorage.getItem(storageKey));
+      if (Array.isArray(storedComplaints)) {
+        savedComplaints = storedComplaints;
+      }
+    } catch {
+      savedComplaints = [];
+    }
+
+    const complaintForm = document.getElementById("complaint-form");
+    const complaintRows = document.getElementById("complaint-rows");
+    const trackingForm = document.getElementById("tracking-form");
+    const trackingId = document.getElementById("tracking-id");
+    const trackResult = document.getElementById("track-result");
+    const photoInput = document.getElementById("photo");
+    const photoPreview = document.getElementById("photo-preview");
+
+    function getAllComplaints() {
+      return [...sampleComplaints, ...savedComplaints];
+    }
+
+    function showComplaints() {
+      complaintRows.replaceChildren();
+
+      getAllComplaints().forEach((complaint) => {
+        const row = document.createElement("tr");
+
+        [
+          complaint.id,
+          complaint.issue,
+          complaint.location,
+          complaint.status
+        ].forEach((value) => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.appendChild(cell);
+        });
+
+        complaintRows.appendChild(row);
+      });
+    }
+
+    showComplaints();
+
+    complaintForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const complaint = {
+        id: `CIV-${1004 + savedComplaints.length}`,
+        issue: document.getElementById("category").value,
+        location: document.getElementById("location").value,
+        status: "Submitted"
+      };
+
+      savedComplaints.push(complaint);
+      localStorage.setItem(storageKey, JSON.stringify(savedComplaints));
+      showComplaints();
+
+      complaintForm.reset();
+      photoPreview.src = "";
+      photoPreview.hidden = true;
+
+      alert(`Report submitted. Your complaint ID is ${complaint.id}`);
+    });
+
+    trackingForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const searchId = trackingId.value.trim().toUpperCase();
+      const complaint = getAllComplaints().find(
+        (item) => item.id.toUpperCase() === searchId
+      );
+
+      if (complaint) {
+        trackResult.textContent =
+          `${complaint.id}: ${complaint.status} — ${complaint.issue}, ${complaint.location}.`;
+      } else {
+        trackResult.textContent =
+          "Complaint ID not found. Check the ID and try again.";
+      }
+    });
+
+    photoInput.addEventListener("change", () => {
+      const photo = photoInput.files[0];
+
+      if (photo) {
+        photoPreview.src = URL.createObjectURL(photo);
+        photoPreview.hidden = false;
+      } else {
+        photoPreview.src = "";
+        photoPreview.hidden = true;
+      }
+    });
+  </script>
+</body>
+</html> 
